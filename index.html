@@ -1,0 +1,261 @@
+import React, { useState } from 'react';
+import { CheckCircle2, XCircle, Trophy, RotateCcw, ArrowRight } from 'lucide-react';
+
+export default function App() {
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [showScore, setShowScore] = useState(false);
+  const [score, setScore] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState(null);
+  const [isAnswerCorrect, setIsAnswerCorrect] = useState(null);
+
+  const questions = [
+    {
+      questionText: "She _______ to school every day.",
+      translation: "(Тя ходи на училище всеки ден.)",
+      answerOptions: [
+        { answerText: "go", isCorrect: false },
+        { answerText: "goes", isCorrect: true },
+        { answerText: "going", isCorrect: false },
+        { answerText: "is go", isCorrect: false },
+      ],
+      explanation: "За 3-то лице, ед. число (he, she, it) добавяме -s или -es към глагола."
+    },
+    {
+      questionText: "They _______ pizza.",
+      translation: "(Те не обичат пица.)",
+      answerOptions: [
+        { answerText: "doesn't like", isCorrect: false },
+        { answerText: "don't likes", isCorrect: false },
+        { answerText: "not like", isCorrect: false },
+        { answerText: "don't like", isCorrect: true },
+      ],
+      explanation: "За отрицание при I, you, we, they използваме 'do not' (don't) + основния глагол."
+    },
+    {
+      questionText: "_______ you _______ tennis?",
+      translation: "(Ти играеш ли тенис?)",
+      answerOptions: [
+        { answerText: "Does / play", isCorrect: false },
+        { answerText: "Do / plays", isCorrect: false },
+        { answerText: "Do / play", isCorrect: true },
+        { answerText: "Are / play", isCorrect: false },
+      ],
+      explanation: "Въпросите при I, you, we, they се образуват с 'Do' в началото, а глаголът остава в основна форма."
+    },
+    {
+      questionText: "My brother _______ Spanish.",
+      translation: "(Брат ми учи испански.)",
+      answerOptions: [
+        { answerText: "study", isCorrect: false },
+        { answerText: "studys", isCorrect: false },
+        { answerText: "studies", isCorrect: true },
+        { answerText: "studying", isCorrect: false },
+      ],
+      explanation: "Глаголите, завършващи на съгласна + 'y' (study), променят 'y' на 'i' и приемат -es (studies)."
+    },
+    {
+      questionText: "_______ he _______ TV in the evening?",
+      translation: "(Той гледа ли телевизия вечер?)",
+      answerOptions: [
+        { answerText: "Does / watches", isCorrect: false },
+        { answerText: "Do / watch", isCorrect: false },
+        { answerText: "Is / watch", isCorrect: false },
+        { answerText: "Does / watch", isCorrect: true },
+      ],
+      explanation: "При въпроси с 'Does' (за he, she, it), основният глагол губи окончанието си -s/-es."
+    },
+    {
+      questionText: "The train _______ at 8 AM.",
+      translation: "(Влакът заминава в 8 сутринта.)",
+      answerOptions: [
+        { answerText: "leaves", isCorrect: true },
+        { answerText: "leave", isCorrect: false },
+        { answerText: "leaving", isCorrect: false },
+        { answerText: "don't leave", isCorrect: false },
+      ],
+      explanation: "The train може да се замести с 'it' (3-то лице, ед.ч.), затова глаголът приема -s."
+    },
+    {
+      questionText: "I _______ early on Sundays.",
+      translation: "(Аз не се събуждам рано в неделя.)",
+      answerOptions: [
+        { answerText: "doesn't wake up", isCorrect: false },
+        { answerText: "don't wake up", isCorrect: true },
+        { answerText: "am not wake up", isCorrect: false },
+        { answerText: "don't wakes up", isCorrect: false },
+      ],
+      explanation: "Отрицанието за 'I' се образува с 'don't'."
+    },
+    {
+      questionText: "Dogs _______ when they see strangers.",
+      translation: "(Кучетата лаят, когато видят непознати.)",
+      answerOptions: [
+        { answerText: "barks", isCorrect: false },
+        { answerText: "bark", isCorrect: true },
+        { answerText: "barking", isCorrect: false },
+        { answerText: "are bark", isCorrect: false },
+      ],
+      explanation: "Dogs е в множествено число (they), затова глаголът остава в основна форма без -s."
+    }
+  ];
+
+  const handleAnswerClick = (isCorrect, index) => {
+    // Prevent clicking other options after answering
+    if (selectedAnswer !== null) return;
+
+    setSelectedAnswer(index);
+    setIsAnswerCorrect(isCorrect);
+
+    if (isCorrect) {
+      setScore(score + 1);
+    }
+  };
+
+  const handleNextQuestion = () => {
+    const nextQuestion = currentQuestion + 1;
+    if (nextQuestion < questions.length) {
+      setCurrentQuestion(nextQuestion);
+      setSelectedAnswer(null);
+      setIsAnswerCorrect(null);
+    } else {
+      setShowScore(true);
+    }
+  };
+
+  const restartGame = () => {
+    setCurrentQuestion(0);
+    setScore(0);
+    setShowScore(false);
+    setSelectedAnswer(null);
+    setIsAnswerCorrect(null);
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-100 flex items-center justify-center p-4 font-sans">
+      <div className="bg-white rounded-2xl shadow-xl w-full max-w-2xl overflow-hidden">
+        
+        {/* Header */}
+        <div className="bg-indigo-600 p-6 text-white text-center">
+          <h1 className="text-3xl font-bold">Present Simple Tense</h1>
+          <p className="opacity-80 mt-2">Упражни английската граматика</p>
+        </div>
+
+        {showScore ? (
+          /* Score Screen */
+          <div className="p-8 text-center flex flex-col items-center">
+            <Trophy className="w-24 h-24 text-yellow-400 mb-6" />
+            <h2 className="text-3xl font-bold text-slate-800 mb-2">Край на играта!</h2>
+            <p className="text-xl text-slate-600 mb-8">
+              Твоят резултат: <span className="font-bold text-indigo-600">{score}</span> от {questions.length}
+            </p>
+            
+            <div className="w-full bg-slate-200 rounded-full h-4 mb-8">
+              <div 
+                className="bg-indigo-600 h-4 rounded-full transition-all duration-1000"
+                style={{ width: `${(score / questions.length) * 100}%` }}
+              ></div>
+            </div>
+
+            <p className="text-slate-600 mb-8">
+              {score === questions.length ? "Перфектно! Ти си истински експерт! 🌟" : 
+               score >= questions.length / 2 ? "Много добре! Имаш страхотни познания! 👍" : 
+               "Има какво още да се учи. Опитай пак! 💪"}
+            </p>
+
+            <button 
+              onClick={restartGame}
+              className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors"
+            >
+              <RotateCcw size={20} />
+              Играй отново
+            </button>
+          </div>
+        ) : (
+          /* Question Screen */
+          <div className="p-6 md:p-8">
+            {/* Progress */}
+            <div className="flex justify-between items-center mb-6 text-slate-500 font-medium">
+              <span>Въпрос {currentQuestion + 1} / {questions.length}</span>
+              <span>Резултат: {score}</span>
+            </div>
+            
+            {/* Question */}
+            <div className="mb-8 text-center text-slate-800">
+              <h2 className="text-2xl md:text-3xl font-bold mb-3">
+                {questions[currentQuestion].questionText}
+              </h2>
+              <p className="text-slate-500 italic">
+                {questions[currentQuestion].translation}
+              </p>
+            </div>
+
+            {/* Answer Options */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+              {questions[currentQuestion].answerOptions.map((answerOption, index) => {
+                
+                // Determine button styles based on state
+                let buttonClass = "border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 bg-white text-slate-700";
+                
+                if (selectedAnswer !== null) {
+                  if (answerOption.isCorrect) {
+                    buttonClass = "border-green-500 bg-green-50 text-green-700";
+                  } else if (selectedAnswer === index && !answerOption.isCorrect) {
+                    buttonClass = "border-red-500 bg-red-50 text-red-700";
+                  } else {
+                    buttonClass = "border-slate-200 bg-slate-50 text-slate-400 opacity-50 cursor-not-allowed";
+                  }
+                }
+
+                return (
+                  <button
+                    key={index}
+                    onClick={() => handleAnswerClick(answerOption.isCorrect, index)}
+                    disabled={selectedAnswer !== null}
+                    className={`relative py-4 px-6 rounded-xl font-semibold text-lg transition-all duration-200 flex justify-between items-center ${buttonClass}`}
+                  >
+                    {answerOption.answerText}
+                    
+                    {/* Show icons after answer is selected */}
+                    {selectedAnswer !== null && answerOption.isCorrect && (
+                      <CheckCircle2 className="text-green-500" size={24} />
+                    )}
+                    {selectedAnswer === index && !answerOption.isCorrect && (
+                      <XCircle className="text-red-500" size={24} />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Feedback & Next Button */}
+            {selectedAnswer !== null && (
+              <div className={`p-6 rounded-xl mb-6 ${isAnswerCorrect ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
+                <h3 className="font-bold text-xl mb-2 flex items-center gap-2">
+                  {isAnswerCorrect ? (
+                    <><CheckCircle2 /> Браво! Верен отговор.</>
+                  ) : (
+                    <><XCircle /> Грешен отговор.</>
+                  )}
+                </h3>
+                <p>{questions[currentQuestion].explanation}</p>
+              </div>
+            )}
+
+            <div className="flex justify-end">
+               {selectedAnswer !== null && (
+                  <button 
+                    onClick={handleNextQuestion}
+                    className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition-colors shadow-md"
+                  >
+                    {currentQuestion === questions.length - 1 ? "Виж резултата" : "Следващ въпрос"}
+                    <ArrowRight size={20} />
+                  </button>
+               )}
+            </div>
+
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
